@@ -2,7 +2,7 @@ interface Env {
   CHAT_ROOM: DurableObjectNamespace;
   ALLOWED_ORIGIN?: string;
 }
-
+import { DurableObject } from "cloudflare:workers";
 const DEFAULT_ALLOWED_ORIGIN = "https://golangreactwebsocket.pages.dev";
 
 function reverseString(value: string): string {
