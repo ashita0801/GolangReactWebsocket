@@ -84,3 +84,9 @@ with a `wss://` scheme and `/ws` path. Deploy the Pages frontend:
 VITE_WEBSOCKET_URL=wss://<worker-subdomain>.workers.dev/ws \
   npm run deploy
 ```
+
+The Worker accepts WebSocket upgrades only from
+`https://golangreactwebsocket.pages.dev` by default. Override its
+`ALLOWED_ORIGIN` Worker variable if the Pages hostname changes. The Go server
+uses the same default; set its `ALLOWED_ORIGIN` environment variable when
+hosting the frontend on a different origin.

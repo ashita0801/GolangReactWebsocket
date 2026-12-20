@@ -1,6 +1,9 @@
 interface Env {
   CHAT_ROOM: DurableObjectNamespace;
+  ALLOWED_ORIGIN?: string;
 }
+
+const DEFAULT_ALLOWED_ORIGIN = "https://golangreactwebsocket.pages.dev";
 
 function reverseString(value: string): string {
   return Array.from(value).reverse().join("");
@@ -70,6 +73,14 @@ export class ChatRoom extends DurableObject<Env> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    if (
+      request.headers.get("Upgrade") === "websocket" &&
+      request.headers.get("Origin") !==
+        (env.ALLOWED_ORIGIN ?? DEFAULT_ALLOWED_ORIGIN)
+    ) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
     const room = env.CHAT_ROOM.idFromName("global");
     return env.CHAT_ROOM.get(room).fetch(request);
   },

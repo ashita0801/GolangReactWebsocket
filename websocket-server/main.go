@@ -17,9 +17,15 @@ import (
 var upgrader = websocket.Upgrader{
 	ReadBufferSize:  1024,
 	WriteBufferSize: 1024,
-	CheckOrigin: func(r *http.Request) bool {
-		return true // Allow all origins for testing; adjust for production.
-	},
+	CheckOrigin:     func(r *http.Request) bool { return isAllowedOrigin(r.Header.Get("Origin")) },
+}
+
+func isAllowedOrigin(origin string) bool {
+	allowedOrigin := os.Getenv("ALLOWED_ORIGIN")
+	if allowedOrigin == "" {
+		allowedOrigin = "https://golangreactwebsocket.pages.dev"
+	}
+	return origin == allowedOrigin
 }
 
 func main() {
