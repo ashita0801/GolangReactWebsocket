@@ -55,7 +55,12 @@ const App = () => {
   const [history, setHistory] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   
-  const { socket, isConnected, error, sendMessage } = useWebSocket("ws://localhost:8080/ws");
+  const websocketUrl =
+    import.meta.env.VITE_WEBSOCKET_URL ||
+    (import.meta.env.DEV
+      ? "ws://localhost:8080/ws"
+      : "wss://golangreactwebsocket.ashitaphulwani2.workers.dev/ws");
+  const { socket, isConnected, error, sendMessage } = useWebSocket(websocketUrl);
 
   useEffect(() => {
     if (!socket) return;

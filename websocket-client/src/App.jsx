@@ -25,8 +25,13 @@ const App = () => {
   // State to toggle the visibility of the history panel.
   const [isHistoryVisible, setIsHistoryVisible] = useState(false);
 
-  // Custom WebSocket hook for managing WebSocket connection and communication.
-  const { socket, isConnected, error, sendMessage } = useWebSocket("ws://localhost:8080/ws");
+  // Use the configured Cloudflare Worker WebSocket URL in production.
+  const websocketUrl =
+    import.meta.env.VITE_WEBSOCKET_URL ||
+    (import.meta.env.DEV
+      ? "ws://localhost:8080/ws"
+      : "wss://golangreactwebsocket.ashitaphulwani2.workers.dev/ws");
+  const { socket, isConnected, error, sendMessage } = useWebSocket(websocketUrl);
 
   /**
    * Effect to handle incoming WebSocket messages.
@@ -42,12 +47,16 @@ const App = () => {
     const messageHandler = (event) => {
       const data = event.data;
 
-      try {
-        // If the message is JSON, treat it as history data.
-        const parsedData = JSON.parse(data);
-        setHistory(parsedData);
-      } catch {
-        // Otherwise, treat it as a real-time message.
+      if (data.startsWith("__history__")) {
+        try {
+          const parsedData = JSON.parse(data.slice("__history__".length));
+          if (Array.isArray(parsedData)) {
+            setHistory(parsedData);
+          }
+        } catch {
+          setHistory([]);
+        }
+      } else {
         setMessages((prev) => [...prev, { type: "received", text: data }]);
       }
       // Stop the loading state once messages are processed.

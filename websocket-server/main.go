@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"websocket-server/websocket" // Custom package for WebSocket connection management
+	serverws "websocket-server/websocket" // Custom package for WebSocket connection management
 )
 
 // Upgrader is used to upgrade HTTP connections to WebSocket connections.
@@ -24,7 +24,7 @@ var upgrader = websocket.Upgrader{
 
 func main() {
 	// Create a new WebSocket connection manager.
-	manager := websocket.NewConnectionManager()
+	manager := serverws.NewConnectionManager()
 
 	// Start the connection manager's routine to handle WebSocket connections.
 	go manager.Run()

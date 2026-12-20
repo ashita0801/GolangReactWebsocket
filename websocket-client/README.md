@@ -68,3 +68,19 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Cloudflare deployment
+
+Deploy the WebSocket Durable Object Worker first:
+
+```sh
+npx wrangler deploy
+```
+
+Copy the Worker URL printed by Wrangler, then set it as `VITE_WEBSOCKET_URL`
+with a `wss://` scheme and `/ws` path. Deploy the Pages frontend:
+
+```sh
+VITE_WEBSOCKET_URL=wss://<worker-subdomain>.workers.dev/ws \
+  npm run deploy
+```

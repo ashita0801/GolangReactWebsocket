@@ -21,7 +21,8 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "test -n \"$VITE_WEBSOCKET_URL\" || { echo \"VITE_WEBSOCKET_URL is required (for example wss://worker.workers.dev/ws)\" >&2; exit 1; }; npm run build && npx wrangler pages deploy dist --project-name golang-react-websocket"
   },
   "eslintConfig": {
     "extends": [
